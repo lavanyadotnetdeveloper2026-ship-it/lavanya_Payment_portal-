@@ -1,0 +1,17 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.db
+*.db-shm
+*.db-wal
+
+# Angular
+payments-portal/node_modules/
+payments-portal/dist/
+payments-portal/.angular/
+
+# Environment
+appsettings.Development.json

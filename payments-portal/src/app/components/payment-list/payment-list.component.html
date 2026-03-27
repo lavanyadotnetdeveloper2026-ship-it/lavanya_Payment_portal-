@@ -1,0 +1,36 @@
+<div class="page-header">
+  <h2>Payments</h2>
+  <button class="btn btn-primary" (click)="addPayment()">+ Add Payment</button>
+</div>
+
+<div *ngIf="error" class="alert alert-error">{{ error }}</div>
+<div *ngIf="loading" class="loading">Loading...</div>
+
+<div class="table-wrapper" *ngIf="!loading">
+  <table *ngIf="payments.length > 0; else empty">
+    <thead>
+      <tr>
+        <th>Reference</th>
+        <th>Amount</th>
+        <th>Currency</th>
+        <th>Created At</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of payments">
+        <td><span class="badge">{{ p.reference }}</span></td>
+        <td>{{ p.amount | number:'1.2-2' }}</td>
+        <td><span class="currency">{{ p.currency }}</span></td>
+        <td>{{ p.createdAt | date:'yyyy-MM-dd HH:mm' }}</td>
+        <td class="actions">
+          <button class="btn btn-sm btn-edit" (click)="editPayment(p.id)">Edit</button>
+          <button class="btn btn-sm btn-delete" (click)="deletePayment(p.id, p.reference)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <ng-template #empty>
+    <div class="empty-state">No payments yet. Click "+ Add Payment" to create one.</div>
+  </ng-template>
+</div>
